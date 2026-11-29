@@ -143,7 +143,8 @@ def build_pack(pack, ptype, src, out, base_url, pack_id):
 
     preview = f"store/previews/{subcat}.{'jpg' if ptype == 'background' else 'png'}"
     if ptype == "font":
-        sample_font = files[min(len(files) - 1, len(files) // 2)]
+        # The middle file unless the pack names a clearer one (a decorative family can make a poor preview).
+        sample_font = src / pack["preview_file"] if pack.get("preview_file") else files[min(len(files) - 1, len(files) // 2)]
         sample = pack.get("sample", SAMPLE)
         title = pack.get("preview_title", pack["name_fa"])  # Latin-only fonts can't draw the Persian name
         render(out / preview, [(title, sample_font, 150, ACCENT), (sample, sample_font, 56, FG)])

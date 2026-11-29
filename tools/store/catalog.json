@@ -232,6 +232,169 @@
           ]
         },
         {
+          "subcat": "fa_Modern",
+          "maincat": "fa",
+          "name_fa": "مدرن",
+          "files": [
+            "gfonts-static/cairo/Cairo-Regular.ttf",
+            "gfonts-static/cairo/Cairo-Bold.ttf",
+            "gfonts-static/almarai/Almarai-Bold.ttf",
+            "gfonts-static/almarai/Almarai-ExtraBold.ttf",
+            "gfonts-static/changa/Changa-Regular.ttf",
+            "gfonts-static/changa/Changa-Bold.ttf",
+            "gfonts-static/mada/Mada-Regular.ttf",
+            "gfonts-static/mada/Mada-Bold.ttf",
+            "gfonts-static/alexandria/Alexandria-Regular.ttf",
+            "gfonts-static/alexandria/Alexandria-Bold.ttf"
+          ],
+          "licence": "OFL-1.1",
+          "source": "https://github.com/google/fonts",
+          "license": [
+            "gfonts-static/alexandria/OFL.txt",
+            "gfonts-static/cairo/OFL.txt",
+            "gfonts-static/changa/OFL.txt",
+            "gfonts-static/mada/OFL.txt"
+          ]
+        },
+        {
+          "subcat": "fa_Readable",
+          "maincat": "fa",
+          "name_fa": "خوانا",
+          "files": [
+            "gfonts-static/notosansarabic/NotoSansArabic-Regular.ttf",
+            "gfonts-static/notosansarabic/NotoSansArabic-SemiBold.ttf",
+            "gfonts-static/notosansarabic/NotoSansArabic-Bold.ttf",
+            "gfonts-static/ibmplexsansarabic/IBMPlexSansArabic-Bold.ttf",
+            "gfonts-static/ibmplexsansarabic/IBMPlexSansArabic-Medium.ttf",
+            "gfonts-static/ibmplexsansarabic/IBMPlexSansArabic-Regular.ttf",
+            "gfonts-static/rubik/Rubik-Regular.ttf",
+            "gfonts-static/rubik/Rubik-Bold.ttf",
+            "gfonts-static/beiruti/Beiruti-Regular.ttf",
+            "gfonts-static/beiruti/Beiruti-Bold.ttf"
+          ],
+          "licence": "OFL-1.1",
+          "source": "https://github.com/google/fonts",
+          "license": [
+            "gfonts-static/beiruti/OFL.txt",
+            "gfonts-static/ibmplexsansarabic/OFL.txt",
+            "gfonts-static/notosansarabic/OFL.txt",
+            "gfonts-static/rubik/OFL.txt"
+          ]
+        },
+        {
+          "subcat": "fa_Kufi",
+          "maincat": "fa",
+          "name_fa": "کوفی",
+          "files": [
+            "gfonts-static/notokufiarabic/NotoKufiArabic-Regular.ttf",
+            "gfonts-static/notokufiarabic/NotoKufiArabic-Bold.ttf",
+            "gfonts-static/kufam/Kufam-Regular.ttf",
+            "gfonts-static/kufam/Kufam-Bold.ttf",
+            "gfonts-static/reemkufifun/ReemKufiFun-Regular.ttf",
+            "gfonts-static/reemkufifun/ReemKufiFun-Bold.ttf",
+            "gfonts-static/reemkufiink/ReemKufiInk-Regular.ttf",
+            "gfonts-static/elmessiri/ElMessiri-Regular.ttf",
+            "gfonts-static/elmessiri/ElMessiri-Bold.ttf"
+          ],
+          "licence": "OFL-1.1",
+          "source": "https://github.com/google/fonts",
+          "license": [
+            "gfonts-static/elmessiri/OFL.txt",
+            "gfonts-static/kufam/OFL.txt",
+            "gfonts-static/notokufiarabic/OFL.txt",
+            "gfonts-static/reemkufifun/OFL.txt",
+            "gfonts-static/reemkufiink/OFL.txt"
+          ],
+          "preview_file": "gfonts-static/notokufiarabic/NotoKufiArabic-Bold.ttf"
+        },
+        {
+          "subcat": "fa_Playful",
+          "maincat": "fa",
+          "name_fa": "شاد و بازیگوش",
+          "files": [
+            "gfonts-static/lemonada/Lemonada-Regular.ttf",
+            "gfonts-static/lemonada/Lemonada-Bold.ttf",
+            "gfonts-static/baloobhaijaan2/BalooBhaijaan2-Regular.ttf",
+            "gfonts-static/baloobhaijaan2/BalooBhaijaan2-ExtraBold.ttf",
+            "gfonts-static/playpensansarabic/PlaypenSansArabic-Regular.ttf",
+            "gfonts-static/playpensansarabic/PlaypenSansArabic-Bold.ttf",
+            "gfonts-static/handjet/Handjet-Regular.ttf",
+            "gfonts-static/handjet/Handjet-Bold.ttf",
+            "gfonts-static/badeendisplay/BadeenDisplay-Regular.ttf",
+            "gfonts-static/vibes/Vibes-Regular.ttf"
+          ],
+          "licence": "OFL-1.1",
+          "source": "https://github.com/google/fonts",
+          "license": [
+            "gfonts-static/badeendisplay/OFL.txt",
+            "gfonts-static/baloobhaijaan2/OFL.txt",
+            "gfonts-static/handjet/OFL.txt",
+            "gfonts-static/lemonada/OFL.txt",
+            "gfonts-static/playpensansarabic/OFL.txt",
+            "gfonts-static/vibes/OFL.txt"
+          ]
+        },
+        {
+          "subcat": "fa_BoldTitles",
+          "maincat": "fa",
+          "name_fa": "تیتر جسور",
+          "files": [
+            "gfonts-static/rakkas/Rakkas-Regular.ttf",
+            "gfonts-static/blaka/Blaka-Regular.ttf",
+            "gfonts-static/blakahollow/BlakaHollow-Regular.ttf",
+            "gfonts-static/blakaink/BlakaInk-Regular.ttf",
+            "gfonts-static/qahiri/Qahiri-Regular.ttf"
+          ],
+          "licence": "OFL-1.1",
+          "source": "https://github.com/google/fonts",
+          "license": [
+            "gfonts-static/blaka/OFL.txt",
+            "gfonts-static/blakahollow/OFL.txt",
+            "gfonts-static/blakaink/OFL.txt",
+            "gfonts-static/qahiri/OFL.txt",
+            "gfonts-static/rakkas/OFL.txt"
+          ],
+          "preview_file": "gfonts-static/rakkas/Rakkas-Regular.ttf"
+        },
+        {
+          "subcat": "fa_Classic",
+          "maincat": "fa",
+          "name_fa": "کلاسیک",
+          "files": [
+            "gfonts-static/lateef/Lateef-Bold.ttf",
+            "gfonts-static/lateef/Lateef-Regular.ttf",
+            "gfonts-static/scheherazadenew/ScheherazadeNew-Bold.ttf",
+            "gfonts-static/scheherazadenew/ScheherazadeNew-Regular.ttf",
+            "gfonts-static/arefruqaaink/ArefRuqaaInk-Bold.ttf",
+            "gfonts-static/arefruqaaink/ArefRuqaaInk-Regular.ttf",
+            "gfonts-static/zain/Zain-Bold.ttf",
+            "gfonts-static/zain/Zain-Regular.ttf"
+          ],
+          "licence": "OFL-1.1",
+          "source": "https://github.com/google/fonts",
+          "license": [
+            "gfonts-static/arefruqaaink/OFL.txt",
+            "gfonts-static/lateef/OFL.txt",
+            "gfonts-static/scheherazadenew/OFL.txt",
+            "gfonts-static/zain/OFL.txt"
+          ]
+        },
+        {
+          "subcat": "fa_Handwritten",
+          "maincat": "fa",
+          "name_fa": "دست‌نویس",
+          "files": [
+            "gfonts-static/nahid-font/Nahid.ttf",
+            "gfonts-static/tanha-font/Tanha.ttf"
+          ],
+          "licence": "Public domain + Apache-2.0 (Roboto glyphs)",
+          "source": "https://github.com/rastikerdar",
+          "license": [
+            "gfonts-static/nahid-font/LICENSE",
+            "gfonts-static/tanha-font/LICENSE"
+          ]
+        },
+        {
           "subcat": "en_Display",
           "maincat": "en",
           "name_fa": "انگلیسی تیتر",
