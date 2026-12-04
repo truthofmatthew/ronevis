@@ -13,7 +13,6 @@ import android.util.AttributeSet;
 import android.view.View;
 import android.widget.Toast;
 import fragments.tool.ConnectionDetector;
-import fragments.tool.CropConfig;
 import fragments.tool.Util;
 import fragments.tool.WeakHandler;
 import fragments.tool.preferences.Pref;
@@ -137,8 +136,5 @@ public abstract class BaseActivity extends AppCompatActivity {
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         BaseActivityPermission.onRequestPermissionsResult(this, requestCode, grantResults);
-        if (requestCode == CropConfig.REQUEST_STORAGE_READ_ACCESS_PERMISSION) {
-            CropConfig.pickFromGallery(BaseActivity.baseInstance());
-        }
     }
 }

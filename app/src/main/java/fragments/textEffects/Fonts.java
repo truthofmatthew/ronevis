@@ -22,6 +22,7 @@ import java.util.List;
 import activities.MainActivity;
 import fragments.BaseFragment;
 import fragments.Font_Fragment;
+import fragments.db.Font_DBAdapter;
 import fragments.db.dl.FilesDBManager;
 import fragments.db.dl.FilesInfo;
 import fragments.tool.Util;
@@ -70,19 +71,10 @@ public class Fonts extends BaseFragment {
         Font_Fragment f_Font = new Font_Fragment();
         Bundle b_Font = new Bundle();
         b_Font.putBoolean("fontFav", true);
-        b_Font.putBoolean("fontInstalled", false);
         f_Font.setArguments(b_Font);
         fragments.add(f_Font);
 
-        Font_Fragment if_Font = new Font_Fragment();
-        Bundle ib_Font = new Bundle();
-        ib_Font.putBoolean("fontFav", false);
-        ib_Font.putBoolean("fontInstalled", true);
-        if_Font.setArguments(ib_Font);
-        fragments.add(if_Font);
-
         TITLES.add(Util.Persian(R.string.TabFontFav));
-        TITLES.add(Util.Persian(R.string.TabFontInstalled));
         for (int i = 0; i < filesInfo.size(); i++) {
             Font_Fragment ff_Font = new Font_Fragment().newInstance(filesInfo.get(i));
             ff_Font.setTags(i);
@@ -105,6 +97,10 @@ public class Fonts extends BaseFragment {
         tab_pager = (ViewPager) FontLoaderView.findViewById(R.id.tab_pager);
         tab_pager.setAdapter(new FontbuildAdapter(getChildFragmentManager(), fragments, TITLES));
         tab_bar.setViewPager(tab_pager);
+        // An empty favourites tab looks like "no fonts"; open on the first font pack until something is starred.
+        if (fragments.size() > 1 && !hasFavourites()) {
+            tab_pager.setCurrentItem(1, false);
+        }
         tab_pager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
             @Override
             public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
@@ -124,6 +120,21 @@ public class Fonts extends BaseFragment {
         });
         FontLoaderView.init();
         return FontLoaderView;
+    }
+
+    private boolean hasFavourites() {
+        Font_DBAdapter db = new Font_DBAdapter(getContext());
+        try {
+            db.open();
+            android.database.Cursor c = db.readData();
+            boolean any = c != null && c.getCount() > 0;
+            if (c != null) c.close();
+            return any;
+        } catch (Exception e) {
+            return false;
+        } finally {
+            db.close();
+        }
     }
 
     public Font_Fragment getFragment(int key) {

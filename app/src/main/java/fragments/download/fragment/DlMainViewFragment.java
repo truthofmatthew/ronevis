@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Toast;
 
 import activities.AppDetailActivity;
 import activities.BaseActivity;
@@ -48,6 +49,10 @@ public class DlMainViewFragment extends Fragment implements OnItemClickListener<
             @Override
             public void onSuccess(Response<Download> response) {
                 Download user = response.body();
+                if (!response.isSuccessful() || user == null) {
+                    onFail(new Exception("HTTP " + response.code()));
+                    return;
+                }
                 recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
                 recyclerView.setAdapter(mAdapter);
                 mAdapter.setData(user);
@@ -56,6 +61,11 @@ public class DlMainViewFragment extends Fragment implements OnItemClickListener<
 
             @Override
             public void onFail(Throwable t) {
+                // Without this the loading face spins forever when the store can't be reached.
+                if (getActivity() == null || mLoadingFace == null) return;
+                mLoadingFace.stopAnim();
+                mLoadingFace.setVisibility(View.GONE);
+                Toast.makeText(getActivity(), R.string.STATUS_CONNECT_ERROR, Toast.LENGTH_LONG).show();
             }
         });
     }
