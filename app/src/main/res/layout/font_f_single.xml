@@ -44,10 +44,10 @@
             android:button="@null"
             android:maxLines="1"
             android:textSize="30sp"
-            autofit:ColorOff="@color/text_other_light"
-            autofit:ColorOn="@color/gold_3"
-            autofit:TextOff="@string/Icon_heart_outline"
-            autofit:TextOn="@string/Icon_heart"
+            autofit:ColorOff="@color/gold_3"
+            autofit:ColorOn="@color/text_other_light"
+            autofit:TextOff="@string/Icon_heart"
+            autofit:TextOn="@string/Icon_heart_outline"
             autofit:isradio="true"/>
     </LinearLayout>
     <LinearLayout

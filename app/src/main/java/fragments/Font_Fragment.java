@@ -43,9 +43,7 @@ import static mt.karimi.ronevis.R.color.text_secondary_light;
 public class Font_Fragment extends BaseFragment implements OnItemClickListener<File> {
     private static Font_Fragment tools_font_user;
     RecyclerView recyclerView;
-    String fontFolder;
     boolean fontFav;
-    boolean fontInstalled;
     Font_DBAdapter fontDBAdapter;
     FilesInfo mfilesInfo;
     File PackageDir;
@@ -137,7 +135,6 @@ public class Font_Fragment extends BaseFragment implements OnItemClickListener<F
     public void getDatas() {
         fontDBAdapter = new Font_DBAdapter(getContext());
         fontFav = getArguments().getBoolean("fontFav");
-        fontInstalled = getArguments().getBoolean("fontInstalled");
         mAdapter = new RecyclerFontAdapter(recyclerView);
         mAdapter.setOnItemClickListener(this);
         recyclerView.setLayoutManager(new MyLinearLayoutManager(getActivity()));
@@ -226,35 +223,6 @@ public class Font_Fragment extends BaseFragment implements OnItemClickListener<F
             } catch (Exception e) {
                 e.printStackTrace();
             }
-        }
-        if (fontInstalled) {
-            BacksFiles = new ArrayList<>();
-//            PackageDir = ApplicationLoader.appInstance().storage.getFile(ApplicationLoader.appInstance().getString(R.string.ronevisPathFontsUser));
-//            if (PackageDir.exists()) {
-////                BacksFiles.addAll(Arrays.asList(listFilesMatching(PackageDir, mfilesInfo.getSubcat() + "_*\\d*")));
-//                BacksFiles.addAll(Arrays.asList(listFilesMatching(PackageDir, mfilesInfo.getSubcat() + "_*\\d*")));
-//            }
-
-            fontFolder = ApplicationLoader.appInstance().storage.getFile(ApplicationLoader.appInstance().getString(R.string.ronevisPathFontsFa)).getAbsolutePath();
-
-//            String ttfExtension = "([^\\s]+(\\.(?i)(otf|ttf))$)";
-//            BacksFiles = ApplicationLoader.appInstance().storage.getFiles(fontFolder, ttfExtension);
-            BacksFiles.add(ApplicationLoader.appInstance().storage.getFile(fontFolder, "/fa_calligraphyfamily_6.ttf"));
-
-//            for (int i = 1; i<BacksFiles.size(); i++){
-//                Logger.wtf(BacksFiles.get(i).getAbsolutePath());
-//            }
-
-//            String ttfExtension = "([^\\s]+(\\.(?i)(otf|ttf))$)";
-//            BacksFiles.addAll(ApplicationLoader.appInstance().storage.getFiles(ApplicationLoader.appInstance().storage.getFile(ApplicationLoader.appInstance().getString(R.string.ronevisPathFontsFa)).getAbsolutePath(), ttfExtension));
-//
-//
-//            for (int i = 0; i<BacksFiles.size(); i++){
-//                Logger.wtf(BacksFiles.get(i).getAbsolutePath());
-//
-//            }
-
-//            BacksFiles.add(new File("/sdcard/ronevis/.Fonts/.fa/fa_calligraphyfamily_6.ttf"));
         }
         if (recyclerView != null) {
             recyclerView.getRecycledViewPool().clear();

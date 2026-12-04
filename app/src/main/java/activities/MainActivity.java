@@ -267,14 +267,25 @@ public class MainActivity extends BaseActivity /* implements SuicidalFragmentLis
             tViewPager.setCurrentItem(3);
         }
         if (requestCode == 753 && resultCode == RESULT_OK && null != data) {
-            Uri selectedImage = data.getData();
-            String[] filePathColumn = {MediaStore.Images.Media.DATA};
-            Cursor cursor = getContentResolver().query(selectedImage, filePathColumn, null, null, null);
-            if (cursor != null) {
-                cursor.moveToFirst();
-                int columnIndex = cursor.getColumnIndex(filePathColumn[0]);
-                String picturePath = cursor.getString(columnIndex);
-                cursor.close();
+            // Android 10+ won't let us open MediaStore DATA paths, so copy the picked image into our own folder.
+            java.io.File picture = ApplicationLoader.appInstance().storage.getFile(getString(R.string.ronevisPathTemp), "Sticker_" + System.currentTimeMillis());
+            boolean copied = false;
+            try (java.io.InputStream in = getContentResolver().openInputStream(data.getData())) {
+                if (in != null) {
+                    picture.getParentFile().mkdirs();
+                    try (java.io.OutputStream out = new java.io.FileOutputStream(picture)) {
+                        byte[] buf = new byte[8192];
+                        for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
+                    }
+                    copied = true;
+                }
+            } catch (Exception e) {
+                FireHelper.report(e);
+            }
+            if (!copied) {
+                Toast.makeText(this, R.string.toast_cannot_retrieve_selected_image, Toast.LENGTH_SHORT).show();
+            } else {
+                String picturePath = picture.getAbsolutePath();
                 int textID;
                 textID = Util.randInt();
                 ImageProperties tp = new ImageProperties()
