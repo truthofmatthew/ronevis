@@ -531,6 +531,7 @@ public class MainActivity extends BaseActivity /* implements SuicidalFragmentLis
         if (!filesDBManager.exists(filesInfo.getSubcat())) {
             filesDBManager.insert(filesInfo);
         }
+        filesDBManager.pruneMissing();
 
 
         switch (AppChecker.checkAppStart(this)) {
