@@ -12,10 +12,10 @@ android {
         applicationId "mt.karimi.ronevis"
         minSdk 21
         targetSdk 34
-        versionCode 52
-        versionName '2.72'
+        versionCode 53
+        versionName '2.73'
         // Override to test a local store: ./gradlew assembleCafebazaarDebug -PstoreUrl=http://localhost:8787/
-        buildConfigField 'String', 'STORE_BASE_URL', "\"${project.findProperty('storeUrl') ?: 'https://www.ronevis.com/'}\""
+        buildConfigField 'String', 'STORE_BASE_URL', "\"${project.findProperty('storeUrl') ?: 'https://parandeban.com/ronevis/'}\""
 
         externalNativeBuild {
             ndkBuild {

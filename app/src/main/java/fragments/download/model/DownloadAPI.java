@@ -12,9 +12,9 @@ import retrofit2.http.Headers;
  */
 public interface DownloadAPI {
     @Headers("Cache-Control: no-cache")
-    @GET("/file.txt")
+    @GET("file.txt")
     Call<Download> dlfile();
 
-    @GET("/file.txt")
+    @GET("file.txt")
     Call<FileObject> dlfiles();
 }
